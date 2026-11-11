@@ -34,6 +34,7 @@ That's it. Next time you ask for something a skill covers, your agent uses it on
 |---|---|---|
 | [humanizer](skills/humanizer/SKILL.md) | Rewrites text so it stops sounding like AI wrote it | "Make this post sound less like AI" |
 | [peerlist-launch](skills/peerlist-launch/SKILL.md) | Prepares a full Peerlist launch: copy, logo, cover images, demo video and launch-day plan | "Launch this on Peerlist" |
+| [chrome-web-store-publish](skills/chrome-web-store-publish/SKILL.md) | Publishes a Chrome extension on the Chrome Web Store: checks the upload zip, writes every dashboard answer from your code, checks store graphics and fixes rejections | "Help me publish my extension to the Chrome Web Store" |
 
 Want just one? Add its name to the command:
 
