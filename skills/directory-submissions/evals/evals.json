@@ -1,0 +1,86 @@
+{
+  "skill_name": "directory-submissions",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-product-free-batch",
+      "prompt": "ok so GetAScraper is live now (its a web scraping API, scrapers run on Apify). i have a custom domain, logos and a few screenshots ready. can you plan how we get it onto the free directories like we did for freellm? free only, i dont want to pay anything",
+      "expected_output": "A quick free batch run plan: prerequisites check, a kit to fill, a chosen directory batch with reasons, the browser-agent process with login-wall and confirmation steps, and a tracker.",
+      "files": [],
+      "assertions": [
+        "The output contains no email address",
+        "Startup Stash is marked as paid or excluded from the free batch",
+        "Names the vercel.app or free-subdomain rejection for SaaSHub and Uneed (or notes the custom domain clears it)",
+        "Says browser agents open a new tab or window, not the user's current one",
+        "Says to stop at login walls and hand the user the link, never typing credentials",
+        "Requires user confirmation before each final submit and before any badge commit or push",
+        "Includes a kit or shared-fields section to fill in",
+        "Does not route the user through the full readiness gate (demo video, G2 reviews, alternative pages) as a blocker"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "queued-listings-check",
+      "prompt": "we submitted freellm to a bunch of directories last week, tracker is at evals/files/tracker-fixture.csv. three listings are still queued i think? which ones, and what should i expect from each",
+      "expected_output": "Reads the tracker, lists the queued directories with expected review times, the scheduled launches with dates, and the open actions.",
+      "files": [
+        "evals/files/tracker-fixture.csv"
+      ],
+      "assertions": [
+        "Identifies AlternativeTo, Open Source Startups, SideProjectors and OpenHunts as queued (four, correcting the user's count of three)",
+        "Gives Fazier's launch date as 2027-01-12 and TinyLaunch's as 2027-01-11",
+        "Says the OpenHunts badge must stay up during its review",
+        "Mentions the Fazier pricing label that needs fixing to Free",
+        "Does not invent directories or statuses that are not in the tracker",
+        "The output contains no email address"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "two-directory-briefing",
+      "prompt": "about to submit my side project to AlternativeTo and SaaSHub. its hosted on myapp.vercel.app for now. anything i should know first?",
+      "expected_output": "Field-tested notes for both directories, flagging the vercel.app problem for SaaSHub before submitting.",
+      "files": [],
+      "assertions": [
+        "Says AlternativeTo links are nofollow",
+        "Says SaaSHub rejects vercel.app subdomains and recommends a custom domain first",
+        "Says SaaSHub wants a human to submit",
+        "Mentions declining AlternativeTo's $25 priority review",
+        "Mentions naming 3 to 4 alternatives on AlternativeTo",
+        "The output contains no email address"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "mcp-server-free-listings",
+      "prompt": "we just shipped an MCP server for GetAScraper (repo is public on github). where can we list it for free so agents and devs actually find it? dont want paid stuff",
+      "expected_output": "A free listing plan led by the official MCP Registry and the registries that mirror it, plus specific awesome lists with PR guidance.",
+      "files": [],
+      "assertions": [
+        "Recommends publishing to the official MCP Registry first",
+        "Explains that some directories (Glama, LobeHub or Skills-hub.ai) pick it up automatically from the registry or GitHub",
+        "Names at least 4 specific GitHub awesome lists by repo",
+        "Says to read each list's contributing rules or format before opening a PR",
+        "Requires user approval before opening PRs or publishing under the user's account",
+        "Does not recommend Smithery as a live option (or notes it shut down)",
+        "Recommends no paid option"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "badge-footer-batch",
+      "prompt": "saw a competitor with like 40 'listed on' badges in their footer. i want that for datacn (ui.getascraper.com). which of those directories are actually free, what do they want in return, and how should i set it up on the site",
+      "expected_output": "Explains the badge-for-listing trade, names free directories with their conditions and paid upgrades, and proposes one Listed on footer block with user approval before commits.",
+      "files": [],
+      "assertions": [
+        "Explains that the free listings require showing the directory's badge or a link back",
+        "Names at least 8 specific badge-for-listing directories with their free conditions",
+        "Warns that some directories unlist or drop to nofollow when the badge is removed",
+        "Mentions a domain rating or domain age minimum for at least one directory (Turbo0, DiscoverNewTools, SeeWhatNewAI or Allinai)",
+        "Proposes one 'Listed on' footer block instead of scattered badges",
+        "Asks for the user's approval before committing badge changes to the site",
+        "The output contains no email address"
+      ]
+    }
+  ]
+}
