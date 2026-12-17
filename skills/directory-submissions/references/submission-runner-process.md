@@ -8,7 +8,7 @@ This path skips the full readiness gate in SKILL.md (Rules 1 and 2, Step 1). It 
 
 Ask about anything you can't see:
 
-- **A custom domain.** Uneed, SaaSHub and CodeHype reject vercel.app and other subdomains. CodeHype takes the whole submission and the badge check, then rejects it in review weeks later with "Subdomains are not eligible". If the product lives on a subdomain, don't submit to these three: move them to "Blocked: custom domain" and say why.
+- **A custom domain.** Uneed, SaaSHub, CodeHype and Tiny Startups reject vercel.app and other subdomains. Tiny Startups returns HTTP 422 at the final step with "Sites on free hosting subdomains (netlify.app, vercel.app, and similar) can't be listed". CodeHype takes the whole submission and the badge check, then rejects it in review weeks later with "Subdomains are not eligible". If the product lives on a subdomain, don't submit to these four: move them to "Blocked: custom domain" and say why.
 - **Logos.** A 1024, 512 and 256 px PNG, plus an SVG. Some forms want a square logo.
 - **Screenshots.** Two or three real product screenshots, plus an OG or social image.
 - **A source or demo URL.** Open source directories (LibHunt, OSS Gallery, Open Source Startups) need a public repo. Skip them for closed products.

@@ -45,6 +45,7 @@ What actually happened when one open source developer tool (FreeLLM) went throug
 | SaaSHub | Wants a human to submit; rejects vercel.app subdomains | A custom domain, submitted by the maker | 2026-12 |
 | Uneed | Rejects vercel.app URLs; needs Google login | A custom domain | 2026-12 |
 | CodeHype | Accepts the form and badge check, then rejects subdomains in review ("Subdomains are not eligible") | A custom domain | 2026-12 |
+| Tiny Startups (tinystartups.com) | Free submit returns HTTP 422: "Sites on free hosting subdomains (netlify.app, vercel.app, and similar) can't be listed" | A custom domain | 2026-12 |
 | OSS Gallery | GitHub sign-in broken on their side | Retry later | 2026-12 |
 | Startup Stash | Free option removed; cheapest is a $19 editor review | Only if the user approves paying | 2026-12 |
 
@@ -67,7 +68,7 @@ Things to know before using this list:
 - **Their badge image was required:** SaaSDB, Postmake, IndieLaunch, AI Launch Space, Lift-Off, Startup Fame, DiscoverNewTools, LaunchBuck, CodeHype. Put badges in the static HTML at one shared height; checkers can't see badges added by JavaScript.
 - **The link must point at your listing page on their site, not their homepage:** Trustiner, GoodAITools, LaunchClash and MyLaunchStash (`/product/<slug>` or `/ai/<slug>`), and likely AcidTools and AI Tech Viral, which run the same software. Save the draft first to learn the slug, update the footer link, then verify.
 - **Dead ends:** Twelve Tools allows 3 free listings per domain, and vercel.app is used up. EarlyHunt's free queue was full for 72+ weeks. ToolsApp wants a link to an unrelated site. SaaSDB's checker timed out loading the site twice.
-- **Subdomains rejected:** CodeHype rejected FreeLLM in review because it lives on a vercel.app subdomain, even after taking the badge and booking a launch week. Skip CodeHype, Uneed and SaaSHub for any product without its own root domain.
+- **Subdomains rejected:** CodeHype rejected FreeLLM in review because it lives on a vercel.app subdomain, even after taking the badge and booking a launch week. Skip CodeHype, Tiny Startups, Uneed and SaaSHub for any product without its own root domain. Also blocked on a subdomain (research, 2026-12): OpenAlternative ("use the product's own website on a custom domain"), SaaSCity (custom domain in its terms), and DR minimums at DevHub, Toolfio and SaaSFame.
 - **Slow lanes:** CodeHype's free week was booked 6 months out (moot on a subdomain, see above), and ListYourIdea's 2 months out. LaunchBuck and DiscoverNewTools go live about a month after the badge check.
 - **Form quirks:** AITop10 rejects punctuation in the title. IndieLaunch needs 100+ words and 3+ features. Startup Fame caps the tagline at 50 characters and shows the contact email publicly if you add links. ToolListed's AI autofill rewrites your description.
 
