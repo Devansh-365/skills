@@ -44,6 +44,7 @@ What actually happened when one open source developer tool (FreeLLM) went throug
 | SourceForge | Needs a SourceForge username and password (no GitHub login) | The maker logs in, then use the GitHub import | 2026-12 |
 | SaaSHub | Wants a human to submit; rejects vercel.app subdomains | A custom domain, submitted by the maker | 2026-12 |
 | Uneed | Rejects vercel.app URLs; needs Google login | A custom domain | 2026-12 |
+| CodeHype | Accepts the form and badge check, then rejects subdomains in review ("Subdomains are not eligible") | A custom domain | 2026-12 |
 | OSS Gallery | GitHub sign-in broken on their side | Retry later | 2026-12 |
 | Startup Stash | Free option removed; cheapest is a $19 editor review | Only if the user approves paying | 2026-12 |
 
@@ -66,7 +67,8 @@ Things to know before using this list:
 - **Their badge image was required:** SaaSDB, Postmake, IndieLaunch, AI Launch Space, Lift-Off, Startup Fame, DiscoverNewTools, LaunchBuck, CodeHype. Put badges in the static HTML at one shared height; checkers can't see badges added by JavaScript.
 - **The link must point at your listing page on their site, not their homepage:** Trustiner, GoodAITools, LaunchClash and MyLaunchStash (`/product/<slug>` or `/ai/<slug>`), and likely AcidTools and AI Tech Viral, which run the same software. Save the draft first to learn the slug, update the footer link, then verify.
 - **Dead ends:** Twelve Tools allows 3 free listings per domain, and vercel.app is used up. EarlyHunt's free queue was full for 72+ weeks. ToolsApp wants a link to an unrelated site. SaaSDB's checker timed out loading the site twice.
-- **Slow lanes:** CodeHype's free week was booked 6 months out, and ListYourIdea's 2 months out. LaunchBuck and DiscoverNewTools go live about a month after the badge check.
+- **Subdomains rejected:** CodeHype rejected FreeLLM in review because it lives on a vercel.app subdomain, even after taking the badge and booking a launch week. Skip CodeHype, Uneed and SaaSHub for any product without its own root domain.
+- **Slow lanes:** CodeHype's free week was booked 6 months out (moot on a subdomain, see above), and ListYourIdea's 2 months out. LaunchBuck and DiscoverNewTools go live about a month after the badge check.
 - **Form quirks:** AITop10 rejects punctuation in the title. IndieLaunch needs 100+ words and 3+ features. Startup Fame caps the tagline at 50 characters and shows the contact email publicly if you add links. ToolListed's AI autofill rewrites your description.
 
 | Directory | Type | Free terms | Cheapest paid | Notes | Checked |
@@ -79,7 +81,7 @@ Things to know before using this list:
 | Allinai (allinai.tools) | AI directory | Free with homepage link; domain 6+ months old; up to 90 days | $49 per site | Free submit needs a sign-in. Wants anchor "All in AI Tools" with title "All The Best AI Tools". Submitted, confirmed (tested 2026-12) | 2026-12 |
 | LaunchBuck (launchbuck.com) | Launch platform | Free once badge is verified; live 30 days after; dofollow while badge stays | $19 for 7 days highlight | Text link fails; needs its badge, then dashboard "Verify badge" flips nofollow to dofollow. Live 30 days later (tested 2026-12) | 2026-12 |
 | IndieLaunch (indielaunch.dev) | Launch platform | Free with badge; dofollow while badge stays (checked weekly); about 1 week | $4.99 one-time (rising as spots sell) | Needs its badge image; form needs 100+ word description and 3+ features (tested 2026-12) | 2026-12 |
-| CodeHype (codehype.ai) | Launch platform | Free launch, 14-day queue, badge for dofollow | $15 one-time (pick date, permanent dofollow) | Needs its badge for the free launch; free week was booked 6 months out. Signup also subscribes you to their newsletter (tested 2026-12) | 2026-12 |
+| CodeHype (codehype.ai) | Launch platform | Free launch, 14-day queue, badge for dofollow | $15 one-time (pick date, permanent dofollow) | Root domains only: rejects subdomains such as vercel.app in review, after the badge check, so skip it without a custom domain. Needs its badge for the free launch; free week was booked 6 months out. Signup also subscribes you to their newsletter (tested 2026-12) | 2026-12 |
 | ShowMeBest.ai | AI directory | Free with partner footer link; 72h to 4 weeks; dofollow | $9.99 one-time | Only 10 free slots a day; footer text link passed (tested 2026-12) | 2026-12 |
 | AI Launch Space (ailaunch.space) | AI launch platform | Free Standard with badge (re-checked); about 2 weeks; dofollow while badge stays | $4.99 per launch | Needs its badge image as plain HTML on the homepage, never nofollow; declined $4.99 go-live-now (tested 2026-12) | 2026-12 |
 | AIMonstr (aimonstr.com) | AI directory | Free with homepage link; auto-onboards in 72h | Unverified | Link must use https://www.aimonstr.com (www). Text link passed (tested 2026-12) | 2026-12 |

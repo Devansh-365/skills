@@ -128,7 +128,7 @@ Per submission:
 
 ## Quick Free Batch Run (Browser Agents)
 
-Use this path when the product is already live and the user wants it on free directories now, for example "submit X to free directories" or "list this everywhere free". It skips the readiness gate above (Rules 1 and 2, Step 1). Only the runner's own prerequisites apply: a custom domain (Uneed and SaaSHub reject vercel.app subdomains), logos and screenshots, and a source or demo URL. If the user is planning a flagship launch instead, use the full workflow above.
+Use this path when the product is already live and the user wants it on free directories now, for example "submit X to free directories" or "list this everywhere free". It skips the readiness gate above (Rules 1 and 2, Step 1). Only the runner's own prerequisites apply: a custom domain (Uneed, SaaSHub and CodeHype reject subdomains such as vercel.app, so skip them when the product lives on one), logos and screenshots, and a source or demo URL. If the user is planning a flagship launch instead, use the full workflow above.
 
 Read these before starting:
 - `references/submission-runner-process.md`: the step-by-step run. Build the kit, start the tracker, run one browser agent per directory in its own new tab or window, stop at login walls, handle badges, then verify.
