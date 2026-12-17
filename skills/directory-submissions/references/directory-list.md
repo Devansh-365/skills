@@ -14,6 +14,7 @@ Canonical list of directories organized by tier. DR values are approximate and d
 4. GitHub awesome lists: merged, pending and strict lists
 5. Tiers 1 to 7: the broad catalog (older estimates; the sections above win when they disagree)
 6. Verification: how to check a link is dofollow
+7. Liveness check (2026-12-17): renamed, moved, down and unchecked entries
 
 ---
 
@@ -135,12 +136,17 @@ Free listings where developers and AI agents look for tools. The same competitor
 | DevHunt | Dev tools launch platform | GitHub login, Submit your tool | Free queue; a paid launch to pick your week | The free queue date showed Nov 2031 for a Dec 2026 submit | 2026-12 |
 | Uneed | Launch platform | Submit a tool (custom domain, Google login) | Free waiting line; $19.99 fast track, $39.99 skip | | 2026-12 |
 | Prori (prori.ai) | Launch directory | Mirrors Product Hunt launches | Unverified | | 2026-12 |
+| Anthropic plugin directory (claude.ai/directory/manage) | Claude plugins, agent skills and MCP connectors | Submit in the developer portal; the plugin must live in a public GitHub repo before the listing goes live. MCP connectors need only a server URL | Free, but only from a paid Claude plan (Pro, Max or Ultra, or a Team or Enterprise Owner) | One listing reaches claude.ai, Cowork and Claude Code. Every version is reviewed, with rules beyond `claude plugin validate --strict`. The old Console form is retired, and the official `claude-plugins-official` marketplace is separate | 2026-12 |
+| Grok Build Directory, formerly cursor.directory (grok-build.directory/plugins/new) | Cursor community plugins: rules, MCP servers, skills, agents | Sign in with X, GitHub or Google, then paste a public repo URL; listing data is not a PR | Free | Components are auto-detected from the Open Plugins layout (rules/*.mdc, .mcp.json, skills/*/SKILL.md, agents/*.md, commands/*.md, hooks/hooks.json, plus .cursor-plugin/ or .claude-plugin/plugin.json). A repo with none is rejected as no_components. The repo still points at cursor.directory, so check the live submit URL first. Grok auto-review and a security scan run on each | 2026-12 |
+| Changelog News (changelog.com/news/submit) | Developer news and newsletter | Sign in, give a URL, title and optional Markdown note | Free | Open source dev tools only; commercial products are sent to sponsorship. You hear back only if it's published | 2026-12 |
 
 **Free to submit, outcome unknown when checked (worth trying):** Cline MCP Marketplace (issue on cline/mcp-marketplace), mcp.so (issue on chatmcp/mcpso), mcpm.sh, Kilo Marketplace, the xAI plugin marketplace, Pipedream integrations, Langflow bundles, the Google ADK docs, the APIs.guru OpenAPI directory, Jentic public APIs, llms-txt-hub, agno, and awesomedata/apd-core (for public datasets).
 
-**Gone or paused (2026-12, as reported):** Smithery shut down at the end of Oct 2026. PulseMCP has paused submissions.
+**Gone or paused (2026-12, as reported):** Smithery shut down at the end of Oct 2026. PulseMCP (pulsemcp.com/submit) stopped taking new servers, clients and listing edits on Sept 3, 2026, with no reopening date; it says it will pull from the Official MCP Registry when it reopens, so publishing there is the only route.
 
-**Could not be checked (block automated reading):** Peerlist, There's An AI For That, Toolify, MCP Market, cursor.directory, mcpservers.org. Check these by hand.
+**Paid only, skip (2026-12):** EUACC (euacc.ai) charges a one-time €39 by Stripe before review and has no free or badge tier.
+
+**Could not be checked (block automated reading):** Peerlist, There's An AI For That, Toolify, MCP Market, mcpservers.org. Check these by hand.
 
 ## GitHub awesome lists (free, by pull request)
 
@@ -173,9 +179,10 @@ Submit only during launch week. These are time-sensitive with limited re-submiss
 | **Fazier** | ~30 | Yes | Free Basic | Daily ranking with lower competition than PH. Free launches are scheduled about a month out. After submitting, recheck the pricing label; it showed Paid by mistake once (field-tested 2026-12). |
 | **Uneed** | ~40 | Yes | Free queue | Rejects vercel.app and other free subdomains; needs a custom domain and Google login. Fast track $19.99, skip the line $39.99 (field-tested 2026-12). |
 | **Microlaunch** | ~30 | Yes | Free | Month-long visibility vs one-day spike. |
+| **CazaProducto** (cazaproducto.com) | Unverified | Claimed, check | Free, no card; $100/month sponsor slot | Latin America's Product Hunt, in Spanish, open to makers anywhere. Daily, weekly, monthly and yearly rankings; advertises a permanent backlink (added 2026-12). |
 | **OpenHunts** | ~25 | Unverified | Free | Free queue reviews in about 8 weeks. Requires their badge on your site and checks it, so the badge must stay up (field-tested 2026-12). |
 | **DevHunt** | ~35 | Nofollow (free) | Free | Dev tools fit. GitHub login. The free queue is years long (a Dec 2026 submit showed a 2031 date); a paid launch picks your week, seen at $19 and $49 in Dec 2026 (field-tested 2026-12). |
-| **PeerPush** | ~25 | Yes | Free | Similar to Fazier. Low competition. |
+| **PeerPush** (peerpush.com) | ~25 | Yes | Free | Similar to Fazier. Low competition. Moved from peerpush.net (2026-12). |
 | **LaunchVault** | ~20 | Yes | Free | Anti-VC positioning. Good for bootstrapped narrative. |
 | **What Launched Today** | ~20 | Yes | Free | Guaranteed visibility on launch day regardless of votes. |
 | **Firsto** | ~25 | Yes | Free tier | Sustained discovery, not one-day spike. |
@@ -238,11 +245,11 @@ Relevant only for AI-native products. Submit during weeks 1–3.
 | **AItrendytools** | ~69 | Comprehensive listing. |
 | **Grabon AI Directory** | ~70 | High DR, broad audience. |
 | **TopAI.tools** | ~60 | Task-based search similar to TAAFT. |
-| **Supertools** | ~61 | Clean interface, good categorization. |
+| **Supertools** | ~61 | Now redirects to The Rundown's tools page (therundown.ai/tools), checked 2026-12. |
 | **AI Tools Directory** (aitoolsdirectory.com) | ~55 | Curated; featured placement available. |
 | **AI Tools Love** | ~25 | Comparison-focused. |
 | **AIChief** | ~35 | Business-focused. |
-| **LogicBalls** | ~40 | 3,500+ verified tools. |
+| **LogicBalls** | ~40 | The homepage now sells its own AI product (2026-12); check the tools directory still takes submissions. |
 | **SaasAITools** | ~30 | SaaS + AI crossover. |
 | **PoweredByAI** | ~35 | Growing directory with newsletter reach. |
 | **TheAISurf** | ~30 | Newer, actively promoting submissions. |
@@ -284,9 +291,9 @@ Relevant for no-code platforms and builder tools.
 |---|---|---|
 | **NoCodeFinder** | ~45 | Accepts submissions. |
 | **No Code MBA Tools Directory** | ~55 | Categorized by project type. |
-| **We Are No Code Tools Repository** | ~40 | Curated. |
+| **We Are No Code Tools Repository** | ~40 | Curated. The homepage now leads with an AI build service (2026-12); check the tools repository by hand. |
 | **NoCodeList** | ~30 | — |
-| **NoCodeDevs** | ~25 | — |
+| **NoCodeDevs** | ~25 | Renamed MakerThrive (makerthrive.com), checked 2026-12. |
 | **NoCode.Tech** | ~35 | — |
 
 ---
@@ -333,3 +340,19 @@ After any submission goes live, verify the backlink exists and is dofollow. You 
 3. **SEO tools:** Ahrefs Site Explorer → Backlinks → filter by this directory's domain.
 
 **Re-verify quarterly.** Directories sometimes change all outbound links to nofollow without warning — if DR stops moving, check whether your biggest inbound links have silently flipped.
+
+---
+
+## Liveness check (2026-12-17)
+
+`scripts/check_directories.py catalog references/directory-urls.csv` fetched 137 entries without a browser. Rerun it before each batch, because these sites change quickly.
+
+- **Reachable:** 102 entries loaded normally.
+- **Renamed or moved:** NoCodeDevs is now MakerThrive (makerthrive.com), PeerPush moved to peerpush.com, Supertools redirects to therundown.ai/tools, and Notion's gallery is now notion.com/connections.
+- **Changed what they do:** LogicBalls and We Are No Code now lead with their own AI products. Check by hand that each still lists tools.
+- **Down when checked:** ToolSDK MCP Registry (HTTP 503; its GitHub PR route may still work). AI Scout (HTTP 520 at aiscout.net, a guessed address).
+- **Blocked automated reading (check in a browser):** AIChief, AIStage, EveryDev.ai, F6S, G2, GetApp, LibHunt, NoCode.Tech, Product Hunt, Skills-hub.ai, SourceForge, Stackshare, Startup Fame, Toolify.
+- **No confirmed address yet:** Add AI Directory, AI Agents Base, AI Agents Live, AI Agents Marketplace, AI Tools Love, AI Tools Neilpatel, AIBacklinkList, AiMatchPro, Aixyz, Best of Web, GetByte, Grabon AI Directory and Open Source Startups. Find each one's address before submitting, or drop it.
+
+None of the 102 reachable sites showed a parked domain or a shutdown notice on the homepage. A live homepage doesn't prove the free tier still exists, so the submit form is still the real test.
+

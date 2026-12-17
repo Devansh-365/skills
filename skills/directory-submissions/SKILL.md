@@ -2,7 +2,7 @@
 name: directory-submissions
 description: Submit a product to startup, SaaS, dev, AI, agent, MCP, no-code or review directories for backlinks, domain rating and discovery, and actually run the submissions. Use it for "directory submissions," "submit to directories," "list my product," "submit my app to free directories," "fill the directory forms with browser agents," "which listings are still queued," "where do I list my MCP server," "awesome list PRs," "directories that list you free for a badge," "dofollow backlinks," "launch directories," "directory tracker," or a named directory such as Product Hunt, BetaList, DevHunt, Fazier, TinyLaunch, AlternativeTo, SaaSHub, Uneed, TAAFT, G2 or Capterra. It has a launch playbook, a field-tested free directory catalog, a kit template and a browser-agent submission process. For the broader launch moment see launch-strategy; for the pages these links point at see programmatic-seo; for AI citations see ai-seo.
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # Directory Submissions
@@ -133,6 +133,7 @@ Use this path when the product is already live and the user wants it on free dir
 Read these before starting:
 - `references/submission-runner-process.md`: the step-by-step run. Build the kit, start the tracker, run one browser agent per directory in its own new tab or window, stop at login walls, handle badges, then verify.
 - `references/kit-template.md`: the kit to fill in for the product.
+- `scripts/check_directories.py`: no browser needed. `catalog` mode checks which directories are still alive. `listings` mode checks whether each live listing's link is dofollow. Run the first before a batch and the second after listings go live.
 - `references/directory-list.md`: the catalog, with a contents list at the top. For a free batch, the sections that matter are:
   - **"Field-tested free batch run":** 15 directories we actually submitted to (verified 2026-12). 9 were submitted or listed, and 6 were blocked or skipped. Startup Stash is paid now.
   - **"Badge-for-listing directories":** 40 directories that list you free if your site shows their badge or a link back, with the paid upgrade for each.

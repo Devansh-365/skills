@@ -61,6 +61,19 @@ Use one of these statuses:
 
 Put dates in YYYY-MM-DD. Record every upsell you declined in Notes, so nobody pays for it later by accident.
 
+## 3b. Pick the batch and filter out spam
+
+Before any agent opens a form:
+1. **Rerun the liveness check:** `python3 scripts/check_directories.py catalog references/directory-urls.csv`. Drop DEAD and PARKED rows. Check MOVED, CLOSED and BLOCKED rows by hand before queueing them.
+2. **Skip low-quality directories.** Google's spam policies count low-quality directory and bookmark links as link spam. Leave a directory out if any of these is true:
+   - its free listings are nofollow and it brings no audience
+   - its newest listing is months old
+   - it approves instantly with no review
+   - its listings don't appear in a Google `site:` search
+3. **Treat "dofollow" labels as unconfirmed.** Two 2026 sweeps found only 38% (IdeaProof, 869 directories) and 46% (SaaSCity, 1,666 directories) of directory links confirmed dofollow. Before you submit, open 2 or 3 listings that have been up for several months on the tier you will use, because some sites give paid listings dofollow and free ones nofollow.
+4. **Find new candidates in public lists, then check them yourself.** SaaSCity's free dofollow list (saascity.io/free-dofollow-directories) has a downloadable CSV of about 414 rows with Ahrefs DR. Diff it against the catalog, sort by DR, and check each new row's liveness and link type before adding it. These lists come from companies that sell directory services, so their labels are leads to check, not facts.
+5. **Plugin and skill products have their own directories.** If the product ships as a Claude Code plugin, agent skill, Cursor rule or MCP server, add the Anthropic plugin directory and the Grok Build Directory from the registries section. Both read a public GitHub repo.
+
 ## 4. Run browser agents in parallel
 
 - **One agent per directory.** Each one opens its own new tab or window in the user's browser, using browser-harness `new_tab(url)`, which never touches the user's current tab. The user keeps working in their own window.
@@ -105,8 +118,10 @@ Add a badge only when it earns a dofollow link (TinyLaunch, top 3 plus the badge
 ## 6. Verify and close out
 
 - Open each live listing, check that the name, links, pricing label and category are right, and fix any mistakes. Fazier showed "Paid" on a free product.
-- Check the link type: open the listing, inspect the product link, and look for `rel="nofollow"`, `ugc` or `sponsored`. Write the result in the tracker.
+- Check the link type on every live listing, not just the catalog label. Run `python3 scripts/check_directories.py listings <tracker.csv> --product <product domain>`. It reads the tracker's listing URLs and reports FOLLOW, NOFOLLOW, NOT_LIVE (404, not approved yet) or NOT_FOUND. NOT_FOUND means the link isn't in the raw HTML, so open that page in the browser agent and read the rendered link instead. A link with no rel, or a rel without nofollow, ugc or sponsored, is followed. Also check that the href goes straight to the product, not through a redirect. Write the result in the tracker's link type column.
+- Rerun the listings check monthly while reviews are pending. It shows which listings went live, and it catches badge directories that drop you to nofollow.
 - Put the dates for scheduled launches and long reviews (OpenHunts takes about 8 weeks) in the tracker notes, so a later check knows what to expect.
+- **Measure AI citations of the product's own pages.** Verify the site in Bing Webmaster Tools and open the AI Performance report, free since Feb 2026. It shows total citations, cited pages per day, per-URL counts and the queries behind them. It can't tie a citation to a backlink, so log each batch's submission dates in the tracker and compare the trend before and after. Treat any change as a correlation.
 - Update the "Field-tested free batch run" section of `directory-list.md` with anything that changed: new auth, a removed free tier, a different link type, a new directory. Stamp it with the month. This keeps the next run accurate.
 
 ## What to report to the user
