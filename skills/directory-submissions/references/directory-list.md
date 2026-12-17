@@ -15,6 +15,7 @@ Canonical list of directories organized by tier. DR values are approximate and d
 5. Tiers 1 to 7: the broad catalog (older estimates; the sections above win when they disagree)
 6. Verification: how to check a link is dofollow
 7. Liveness check (2026-12-17): renamed, moved, down and unchecked entries
+8. Field-tested run 3 (2026-12-17): 12 open source and badge directories, with outcomes
 
 ---
 
@@ -358,4 +359,31 @@ After any submission goes live, verify the backlink exists and is dofollow. You 
 - **No confirmed address yet:** Add AI Directory, AI Agents Base, AI Agents Live, AI Agents Marketplace, AI Tools Love, AI Tools Neilpatel, AIBacklinkList, AiMatchPro, Aixyz, Best of Web, GetByte, Grabon AI Directory and Open Source Startups. Find each one's address before submitting, or drop it.
 
 None of the 102 reachable sites showed a parked domain or a shutdown notice on the homepage. A live homepage doesn't prove the free tier still exists, so the submit form is still the real test.
+
+---
+
+## Field-tested run 3 (2026-12-17)
+
+A second batch for the same open source developer tool on a vercel.app subdomain, picked from new research (open source catalogs, badge directories, launch sites). Browser agents filled the forms; auto mode blocked their final clicks, so the maker clicked submit and verify. Result the same day: 4 live with dofollow links, 3 in review, 1 rejected, 4 left for later.
+
+| Directory | Outcome | How it went | Badge | Link |
+|---|---|---|---|---|
+| neeed.directory | Live the same day | Free plan; the listing appears at once | Their badge, then "Verify Badge" on the product page | Nofollow until the badge is verified, then dofollow |
+| Toolhunter.ai | Live the same day | "Submit tool" approves at once; the page stays hidden (HTTP 410) until the badge is verified | Code appears in My Submissions after submitting; "Verify & publish" | Dofollow once verified |
+| Findly.tools | Live the same day | Saves a draft first; "Verify badge now", then "Save changes" publishes. Unsaved edits (like a new logo) are lost without the save | Badge required, listing unpublished if removed | Dofollow |
+| Infrabase.ai | Submitted | Plain form; the link-back option is optional | None | Not live yet |
+| IndieTools | In manual review | Google sign-in; the form preselects the $20 Standard plan, switch to Free. "Submit for review" only saves a private draft; the badge code shows after it | Badge code after saving; "Check badge", then "Send for review" | Nofollow by default; dofollow once verified |
+| AlterBase | In review (7 days) | Google sign-in; "Save and continue" saves a draft and shows the badge code on step 2 | Badge links to /tool/<slug>; "Check my badge & submit for free" | Followed while the badge stays (weekly check) |
+| LaunchIgniter | Badge verified, launch week booked by the maker | Google sign-in. The schedule page preselects the $15 Pro launch, pick Free. Free weeks were booked about 7 months out | Badge code shown after "Submit Product"; badge required for free launches | Dofollow only for the week's top 3 |
+| Dofollow.Tools | Retry later | Login required to submit; only 5 free slots a day across all users, already full by evening IST | Badge code available before submitting | Dofollow while the badge stays |
+| Tiny Startups | Rejected | Step 4's "Continue" is the real submit (it POSTs); it returned HTTP 422: "Sites on free hosting subdomains (netlify.app, vercel.app, and similar) can't be listed" | n/a | n/a |
+| Open Source Alternatives (opensourcealternatives.to) | Not submitted yet | Short form tied to a public GitHub repo. The form was lost when the agent's window moved on | None | Unknown |
+| FossFeed | Not submitted yet | Has an "I'm not a robot" captcha, so the maker submits | None | Unknown |
+| Next Big Product | Needs login | Email/password or Google signup before any field beyond name and URL | None stated | Unknown |
+
+Lessons from this run:
+- **Badge codes often appear only after a save or submit** (IndieTools, AlterBase, LaunchIgniter, Toolhunter). Run it in this order: the user saves or submits, read the code from the open page (or have the user paste it), push all badges in one footer commit, then the user clicks verify.
+- **Look for preselected paid plans** before the last click. IndieTools and LaunchIgniter both defaulted to a paid tier.
+- **Treat any "Continue" near the end of a multistep form as a possible submit.** Tiny Startups sends on step 4, and the paid-upgrade screen only comes after.
+- **Don't guess social handles.** If the kit has no X handle, leave the field empty.
 

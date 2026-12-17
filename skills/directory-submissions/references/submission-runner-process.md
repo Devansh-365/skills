@@ -37,6 +37,8 @@ Follow the user's copy rules:
 - round public stats down and add "+"
 - end each description with the source or site link
 
+**Asset check.** Before any agent starts, open every logo and screenshot in the kit and compare them with the live site and dashboard. Move anything stale into an `old/` folder and say so in the kit. Also check the site's own `og-image`: some forms pull the cover from it. Keep a 16:9 cover (1280x720) ready, because several forms ask for exactly that. If the kit has no social handles, agents leave those fields empty rather than guess.
+
 **Scrub step.** When the kit or tracker is copied from an earlier product, remove the email, phone number and any other personal fields. The run asks for them when it needs them.
 
 ## 3. Start the tracker
@@ -77,7 +79,11 @@ Before any agent opens a form:
 ## 4. Run browser agents in parallel
 
 - **One agent per directory.** Each one opens its own new tab or window in the user's browser, using browser-harness `new_tab(url)`, which never touches the user's current tab. The user keeps working in their own window.
-- **The agent fills the form from the kit and stops before the final submit.** It reports what it filled, and the user clicks submit (or tells the agent to). A submission is public and can't be taken back.
+- **The agent fills the form from the kit and stops before the final submit.** It reports what it filled, and the user clicks submit. A submission is public and can't be taken back.
+- **In auto mode, the user clicks the final submits.** The auto mode classifier blocks a browser subagent's final submit, save-draft and verify clicks even after the user approved them in chat (seen on every site in Dec 2026). Don't retry or route around it. Hand the user one list: which window, which button, and which plan must be selected.
+- **Find the real submit.** On multistep forms a "Continue" near the end can be the submit (Tiny Startups POSTs on step 4). Check the network call or the page copy before clicking anything on the last steps.
+- **Check the selected plan before the last click.** Some forms preselect a paid tier (IndieTools Standard, LaunchIgniter Pro).
+- **Only the Helium windows.** Agents use browser-harness windows they opened. They never use the user's Chrome tools or tabs, research agents included.
 - **Login walls.** At a login or signup wall, the agent stops and hands the user the direct login link. The user logs in, and the agent continues. Collect all the login links into one message, so the user logs in to everything in one pass.
 - **Hard limits:**
   - never type a password
@@ -104,6 +110,10 @@ The third kind trips people up. Save the draft first so you learn the slug, then
 1. **Agents fill each form up to the check and stop.** They report what each site needs.
 2. **Ask the user for one yes to one footer commit** with every needed badge and link. Size the badges to one shared height and leave them out of JavaScript, because the checkers read the static HTML.
 3. **Push, wait until it's live, then have the agents click verify.** A first verify click sometimes doesn't register, so click once more before calling it a failure. If a checker times out loading the site, that's their crawler. Retry once later.
+
+**Badge codes that appear late.** Several sites show the code only after a save or submit (IndieTools, AlterBase, LaunchIgniter, Toolhunter). Let the user do that click, then read the code from the open page and push every badge in one commit.
+
+**Checking status without clicking.** To see where each form stands, attach to each agent window (`Target.attachToTarget`, then `Runtime.evaluate` for `document.body.innerText`, or `Page.captureScreenshot`) and read it. This is read-only and safe while the user works. Then curl the public listing pages: HTTP 200 means live, 404 or 410 means not published yet. Close only the windows the agents opened, once their directory is done.
 
 **Browser quirks seen in this run.**
 - In a window that isn't focused, `js()` evaluate can time out. Take screenshots with `Page.captureScreenshot` and a clip instead.

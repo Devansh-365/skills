@@ -2,7 +2,7 @@
 name: directory-submissions
 description: Submit a product to startup, SaaS, dev, AI, agent, MCP, no-code or review directories for backlinks, domain rating and discovery, and actually run the submissions. Use it for "directory submissions," "submit to directories," "list my product," "submit my app to free directories," "fill the directory forms with browser agents," "which listings are still queued," "where do I list my MCP server," "awesome list PRs," "directories that list you free for a badge," "dofollow backlinks," "launch directories," "directory tracker," or a named directory such as Product Hunt, BetaList, DevHunt, Fazier, TinyLaunch, AlternativeTo, SaaSHub, Uneed, TAAFT, G2 or Capterra. It has a launch playbook, a field-tested free directory catalog, a kit template and a browser-agent submission process. For the broader launch moment see launch-strategy; for the pages these links point at see programmatic-seo; for AI citations see ai-seo.
 metadata:
-  version: 1.4.0
+  version: 1.5.0
 ---
 
 # Directory Submissions
@@ -151,6 +151,8 @@ Rules for the run, because each one protects the user's accounts, money or reput
 - **Ask for the signup email per product, at runtime.** Never write it into the skill, the kit or the tracker. When reusing an older kit, strip personal fields first.
 - **Never type credentials, solve captchas or enter payment details.** At a login wall, hand the user the link and wait.
 - **Confirm before every outward step:** the final submit on each form, and any badge commit or push to the product repo.
+- **Plan for the user to click the final submits.** In Claude Code's auto mode, browser subagents are blocked from clicking a final submit even after the user said yes in chat. Agents fill each form in its own window and stop; the user clicks through a short list. Don't route around the block.
+- **Check the kit's images before any agent starts.** Open every logo and screenshot and compare them with the live site. A stale dashboard shot or an old logo gets uploaded everywhere and is tedious to fix later.
 - **Use the user's copy rules:** no em or en dashes, no AI-sounding phrasing, a different opening angle per directory, and public stats rounded down with "+".
 - **Write back what changed,** such as a new auth method, a removed free tier or a different link type, into the field-tested section, with the month.
 
